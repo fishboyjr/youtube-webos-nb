@@ -58,6 +58,7 @@ const ACTION_LABELS = [
   'Toggle Description',
   'Save / Watch Later',
   'Toggle OLED Black Overlay',
+  'Toggle Audio-Only Mode',
   'Manual Skip / Jump to Highlight',
   'Playback Speed +',
   'Playback Speed -',

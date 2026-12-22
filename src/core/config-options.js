@@ -120,6 +120,7 @@ export const shortcutActions = {
   toggle_description: 'Toggle Description',
   save_to_playlist: 'Save / Watch Later',
   oled_toggle: 'Toggle OLED Black Overlay',
+  audio_only: 'Toggle Audio-Only Mode',
   sb_manual_skip: 'Manual Skip / Jump to Highlight',
   speed_up: 'Playback Speed +',
   speed_down: 'Playback Speed -',

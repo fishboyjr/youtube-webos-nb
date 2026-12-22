@@ -126,6 +126,7 @@ const full = [
   test('legacy', 'tests/behaviour/theme-oled-test.cjs'),
   test('legacy', 'tests/behaviour/panel-test.cjs'),
   test('legacy', 'tests/behaviour/shortcuts-router-test.cjs'),
+  test('legacy', 'tests/behaviour/remote-no-color-test.cjs'),
   test('legacy', 'tests/behaviour/toast-test.cjs'),
   test('legacy', 'tests/behaviour/panel-navigation-test.cjs'),
   test('legacy', 'tests/behaviour/emoji-font-test.cjs'),
@@ -162,7 +163,8 @@ const full = [
   test('modern', 'tests/behaviour/logo-style-test.cjs'),
   test('modern', 'tests/behaviour/hooks-and-fixes-test.cjs'),
   test('modern', 'tests/behaviour/dearrow-test.cjs'),
-  test('modern', 'tests/behaviour/playback-speed-test.cjs')
+  test('modern', 'tests/behaviour/playback-speed-test.cjs'),
+  test('modern', 'tests/behaviour/remote-no-color-test.cjs')
 ];
 
 const scriptName = (script) => script.replace(/^tests\//, '').replace(/\.cjs$/, '');

@@ -181,3 +181,41 @@
   padding-top: 1.5vh;
   border-top: 0.09vh solid rgba(0, 212, 255, 0.2);
 }
+
+/* ---------------------------------------------------------------------------
+   Remote Actions (Shortcuts page)
+
+   Buttons for the actions a remote without colour or number buttons cannot
+   reach, two to a row, and the three speed buttons on a row of their own.
+   Flexbox for Chrome 38, as above.
+   --------------------------------------------------------------------------- */
+
+.ytaf-action-grid {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 -0.4vh;
+}
+
+.ytaf-ui-container .ytaf-action-btn {
+  flex: 1 1 40%;
+  margin: 0.4vh;
+  padding: 1vh 0.8vh;
+  background: rgba(0, 212, 255, 0.1);
+  border: 0.09vh solid rgba(0, 212, 255, 0.4);
+  border-radius: 0.75vh;
+  color: #e0e0e0;
+  font-family: inherit;
+  font-size: 1.9vh;
+  cursor: pointer;
+  outline: none;
+}
+
+.ytaf-ui-container .ytaf-action-grid-3 .ytaf-action-btn {
+  flex-basis: 25%;
+}
+
+.ytaf-ui-container .ytaf-action-btn:focus {
+  background: rgba(0, 212, 255, 0.3);
+  box-shadow: 0 0 0 0.19vh #00d4ff;
+  color: #ffffff;
+}

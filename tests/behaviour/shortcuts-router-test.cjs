@@ -635,10 +635,12 @@ function fakePlayer(d) {
       String(stored.shortcut_key_green)
     );
     // The welcome toast comes 2 s after the start (200 ms here), on its own timer.
-    await waitFor(() => toasts().some((m) => m === 'Press [GREEN] to open the settings'));
+    await waitFor(() =>
+      toasts().some((m) => m === 'Press [GREEN] or Up, Up, Down, Down to open the settings')
+    );
     t(
       'the welcome toast names Green as the menu key',
-      toasts().some((m) => m === 'Press [GREEN] to open the settings'),
+      toasts().some((m) => m === 'Press [GREEN] or Up, Up, Down, Down to open the settings'),
       toasts().join(' | ')
     );
     press(KEYS.GREEN);
@@ -658,10 +660,12 @@ function fakePlayer(d) {
         stored.shortcut_key_green === 'none',
       String(stored.shortcut_key_green)
     );
-    await waitFor(() => toasts().some((m) => m === 'Press [7] to open the settings'));
+    await waitFor(() =>
+      toasts().some((m) => m === 'Press [7] or Up, Up, Down, Down to open the settings')
+    );
     t(
       'the welcome toast names that key',
-      toasts().some((m) => m === 'Press [7] to open the settings'),
+      toasts().some((m) => m === 'Press [7] or Up, Up, Down, Down to open the settings'),
       toasts().join(' | ')
     );
     const green = press(KEYS.GREEN);
@@ -702,7 +706,7 @@ function fakePlayer(d) {
       'no key opens the settings any more: closing the panel binds Green again, and says so',
       toasts()
         .slice(before)
-        .some((m) => m === 'Press [GREEN] to open the settings'),
+        .some((m) => m === 'Press [GREEN] or Up, Up, Down, Down to open the settings'),
       toasts().join(' | ')
     );
     await wait(120);

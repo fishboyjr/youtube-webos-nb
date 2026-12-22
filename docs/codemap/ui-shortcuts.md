@@ -2,7 +2,7 @@
 
 Part of the [code map](../CODEMAP.md), generated from the source by `tools/codemap.mjs`: do not edit it by hand.
 
-Modules: [ui/shortcuts/actions.js](#mod-actions-js), [ui/shortcuts/bindings.js](#mod-bindings-js), [ui/shortcuts/helpers.js](#mod-helpers-js), [ui/shortcuts/log.js](#mod-log-js), [ui/shortcuts/oled.js](#mod-oled-js), [ui/shortcuts/page.js](#mod-page-js), [ui/shortcuts/panels.js](#mod-panels-js), [ui/shortcuts/playback.js](#mod-playback-js), [ui/shortcuts/router.js](#mod-router-js), [ui/shortcuts/seek.js](#mod-seek-js)
+Modules: [ui/shortcuts/actions.js](#mod-actions-js), [ui/shortcuts/audio-only.js](#mod-audio-only-js), [ui/shortcuts/bindings.js](#mod-bindings-js), [ui/shortcuts/helpers.js](#mod-helpers-js), [ui/shortcuts/log.js](#mod-log-js), [ui/shortcuts/oled.js](#mod-oled-js), [ui/shortcuts/page.js](#mod-page-js), [ui/shortcuts/panels.js](#mod-panels-js), [ui/shortcuts/playback.js](#mod-playback-js), [ui/shortcuts/router.js](#mod-router-js), [ui/shortcuts/run.js](#mod-run-js), [ui/shortcuts/seek.js](#mod-seek-js), [ui/shortcuts/sequence.js](#mod-sequence-js)
 
 <a id="mod-actions-js"></a>
 
@@ -10,14 +10,14 @@ Modules: [ui/shortcuts/actions.js](#mod-actions-js), [ui/shortcuts/bindings.js](
 
 > What each shortcut does. A `global` action runs anywhere, with nothing passed; the others run on a watch or Shorts page with a &lt;video>, which `run` receives. `burst` marks the seeks, which batch rapid presses instead of being debounced.
 
-81 lines · imports [ui/toast/index.js](ui-toast.md#mod-index-js), [core/selectors.js](core.md#mod-selectors-js), [core/page-state.js](core.md#mod-page-state-js), [ui/panel/panel.js](ui-panel.md#mod-panel-js), [ui/shortcuts/seek.js](#mod-seek-js), [ui/shortcuts/playback.js](#mod-playback-js), [ui/shortcuts/panels.js](#mod-panels-js), [ui/shortcuts/page.js](#mod-page-js), [ui/shortcuts/oled.js](#mod-oled-js), [features/sponsorblock/bootstrap.js](features-sponsorblock.md#mod-bootstrap-js), [features/playback-speed/index.js](features-playback-speed.md#mod-index-js) · imported by [ui/shortcuts/router.js](#mod-router-js)
+83 lines · imports [ui/toast/index.js](ui-toast.md#mod-index-js), [core/selectors.js](core.md#mod-selectors-js), [core/page-state.js](core.md#mod-page-state-js), [ui/panel/panel.js](ui-panel.md#mod-panel-js), [ui/shortcuts/seek.js](#mod-seek-js), [ui/shortcuts/playback.js](#mod-playback-js), [ui/shortcuts/panels.js](#mod-panels-js), [ui/shortcuts/page.js](#mod-page-js), [ui/shortcuts/oled.js](#mod-oled-js), [ui/shortcuts/audio-only.js](#mod-audio-only-js), [features/sponsorblock/bootstrap.js](features-sponsorblock.md#mod-bootstrap-js), [features/playback-speed/index.js](features-playback-speed.md#mod-index-js) · imported by [ui/shortcuts/router.js](#mod-router-js), [ui/shortcuts/run.js](#mod-run-js), [ui/shortcuts/sequence.js](#mod-sequence-js)
 
 **At load:**
 
 - **Calls:** [ui/shortcuts/seek.js › skipChapter](#fn-seek-js-skipchapter), [ui/shortcuts/seek.js › performBurstSeek](#fn-seek-js-performburstseek), [ui/shortcuts/playback.js › playPause](#fn-playback-js-playpause), [features/playback-speed/index.js › stepSpeed](features-playback-speed.md#fn-index-js-stepspeed)
 
 <a id="fn-actions-js-withsponsorblock"></a>
-**`withSponsorBlock(fn)`** · function · L18–22
+**`withSponsorBlock(fn)`** · function · L19–23
 
 Runs `fn` with the live SponsorBlock handler, or says there is none.
 
@@ -25,21 +25,21 @@ Runs `fn` with the live SponsorBlock handler, or says there is none.
 - **Called by:** [ACTIONS.sb_manual_skip.run](#fn-actions-js-actions-sb-manual-skip-run), [ACTIONS.sb_skip_prev.run](#fn-actions-js-actions-sb-skip-prev-run)
 
 <a id="fn-actions-js-actions-config-menu-run"></a>
-**`ACTIONS.config_menu.run()`** · property · L30–34
+**`ACTIONS.config_menu.run()`** · property · L31–35
 
 Opens or closes the options panel, ending the OLED overlay first (it would cover the panel).
 
 - **Calls:** [ui/panel/panel.js › isOptionsPanelVisible](ui-panel.md#fn-panel-js-isoptionspanelvisible), [ui/panel/panel.js › showOptionsPanel](ui-panel.md#fn-panel-js-showoptionspanel), [ui/shortcuts/oled.js › isOledOverlayActive](#fn-oled-js-isoledoverlayactive), [ui/shortcuts/oled.js › toggleOledOverlay](#fn-oled-js-toggleoledoverlay)
 
 <a id="fn-actions-js-actions-refresh-page-run"></a>
-**`ACTIONS.refresh_page.run()`** · property · L41–44
+**`ACTIONS.refresh_page.run()`** · property · L43–46
 
 Soft-reloads the page, except on a player page, where it only says it cannot.
 
 - **Calls:** [core/page-state.js › isShortsPage](core.md#fn-page-state-js-isshortspage), [core/page-state.js › isWatchPage](core.md#fn-page-state-js-iswatchpage), [ui/shortcuts/page.js › refreshPage](#fn-page-js-refreshpage), [ui/toast/index.js › showNotification](ui-toast.md#fn-index-js-shownotification)
 
 <a id="fn-actions-js-actions-toggle-subs-run"></a>
-**`ACTIONS.toggle_subs.run()`** · property · L54–58
+**`ACTIONS.toggle_subs.run()`** · property · L56–60
 
 The player lookup is here rather than in the router: only this action needs it, and the fallback is a full-document class-selector walk.
 
@@ -48,18 +48,40 @@ The player lookup is here rather than in the router: only this action needs it, 
 - **Browser:** `querySelector`
 
 <a id="fn-actions-js-actions-sb-skip-prev-run"></a>
-**`ACTIONS.sb_skip_prev.run()`** · property · L65–68
+**`ACTIONS.sb_skip_prev.run()`** · property · L67–70
 
 Jumps back to the start of the last SponsorBlock segment passed.
 
 - **Calls:** [withSponsorBlock](#fn-actions-js-withsponsorblock), [ui/toast/index.js › showNotification](ui-toast.md#fn-index-js-shownotification)
 
 <a id="fn-actions-js-actions-sb-manual-skip-run"></a>
-**`ACTIONS.sb_manual_skip.run()`** · property · L72–75
+**`ACTIONS.sb_manual_skip.run()`** · property · L74–77
 
 Skips the segment SponsorBlock is offering, or jumps to the highlight.
 
 - **Calls:** [withSponsorBlock](#fn-actions-js-withsponsorblock), [ui/toast/index.js › showNotification](ui-toast.md#fn-index-js-shownotification)
+
+<a id="mod-audio-only-js"></a>
+
+## ui/shortcuts/audio-only.js
+
+> Audio-Only mode: the video picture is hidden (the sound keeps playing) until it is toggled off again, from a shortcut key or the Remote Actions buttons on the Shortcuts page. The look is a class on &lt;html> (audio-only.css).
+
+19 lines · imports [ui/toast/index.js](ui-toast.md#mod-index-js) · imported by [ui/shortcuts/actions.js](#mod-actions-js)
+
+<a id="fn-audio-only-js-isaudioonly"></a>
+**`isAudioOnly()`** · function, exported · L10–12
+
+Whether Audio-Only mode is on.
+
+- **Called by:** [toggleAudioOnly](#fn-audio-only-js-toggleaudioonly)
+
+<a id="fn-audio-only-js-toggleaudioonly"></a>
+**`toggleAudioOnly()`** · function, exported · L15–19
+
+Turns Audio-Only mode on or off, and says which.
+
+- **Calls:** [isAudioOnly](#fn-audio-only-js-isaudioonly), [ui/toast/index.js › showNotification](ui-toast.md#fn-index-js-shownotification)
 
 <a id="mod-bindings-js"></a>
 
@@ -365,6 +387,27 @@ The shortcut router (capture phase, before YouTube): runs the action bound to th
 - **Calls:** [core/dom.js › getVideo](core.md#fn-dom-js-getvideo), [ui/panel/panel.js › isOptionsPanelVisible](ui-panel.md#fn-panel-js-isoptionspanelvisible), [inScope](#fn-router-js-inscope), [keyNameOf](#fn-router-js-keynameof)
 - **Called by:** [at load](#mod-router-js)
 
+<a id="mod-run-js"></a>
+
+## ui/shortcuts/run.js
+
+> Runs a shortcut action from a button rather than a key: the Remote Actions on the Shortcuts page (panel/pages.js), for remotes without colour or number buttons. The buttons send an event, as the panel cannot import this file.
+
+28 lines · imports [ui/toast/index.js](ui-toast.md#mod-index-js), [core/dom.js](core.md#mod-dom-js), [core/page-state.js](core.md#mod-page-state-js), [ui/panel/panel.js](ui-panel.md#mod-panel-js), [ui/shortcuts/actions.js](#mod-actions-js), [ui/panel/pages.js](ui-panel.md#mod-pages-js) · imported by [ui/index.js](ui.md#mod-index-js)
+
+**At load:**
+
+- **Calls:** [runActionFromPanel](#fn-run-js-runactionfrompanel)
+- **Events:** listens to `ytaf-run-action`
+
+<a id="fn-run-js-runactionfrompanel"></a>
+**`runActionFromPanel(name)`** · function, exported · L15–26
+
+Closes the settings and runs action `name`, as its key would: a global one anywhere, the others only with a video playing (said otherwise).
+
+- **Calls:** [core/dom.js › getVideo](core.md#fn-dom-js-getvideo), [core/page-state.js › isShortsPage](core.md#fn-page-state-js-isshortspage), [core/page-state.js › isWatchPage](core.md#fn-page-state-js-iswatchpage), [ui/panel/panel.js › showOptionsPanel](ui-panel.md#fn-panel-js-showoptionspanel), [ui/toast/index.js › showNotification](ui-toast.md#fn-index-js-shownotification)
+- **Called by:** [at load](#mod-run-js)
+
 <a id="mod-seek-js"></a>
 
 ## ui/shortcuts/seek.js
@@ -430,3 +473,39 @@ One press of a burst: the toast shows the running total at once, the video is mo
 - **Calls:** [ui/toast/index.js › showNotification](ui-toast.md#fn-index-js-shownotification)
 - **Called by:** [ui/shortcuts/actions.js (at load)](#mod-actions-js)
 - **Browser:** `setTimeout`
+
+<a id="mod-sequence-js"></a>
+
+## ui/shortcuts/sequence.js
+
+> Up, Up, Down, Down on the arrow keys opens the settings, for remotes with no colour buttons (the newer Magic Remotes of webOS 25 and 26 TVs) and for TVs where apps get no number keys. Only while the panel is closed: open, it owns the arrows (panel/keyboard.js), and Back closes it.
+
+63 lines · imports [core/remote.js](core.md#mod-remote-js), [ui/panel/panel.js](ui-panel.md#mod-panel-js), [ui/shortcuts/actions.js](#mod-actions-js) · imported by [ui/index.js](ui.md#mod-index-js)
+
+**At load:**
+
+- **Calls:** [onKeyDown](#fn-sequence-js-onkeydown)
+- **Events:** listens to `keydown`
+
+<a id="fn-sequence-js-rematch"></a>
+**`rematch(count, keyCode)`** · function · L27–37
+
+How much of the sequence the presses so far end with, after `keyCode` broke a match of `count`: the longest start of the sequence that the last presses spell (Up, Up, Up is still Up, Up).
+
+- **Called by:** [advanceMenuSequence](#fn-sequence-js-advancemenusequence)
+
+<a id="fn-sequence-js-advancemenusequence"></a>
+**`advanceMenuSequence(keyCode, now)`** · function, exported · L43–50
+
+Advances the sequence with one keydown; true when it completes. A key outside the sequence, or a pause, starts it over.
+
+- **Calls:** [rematch](#fn-sequence-js-rematch)
+- **Called by:** [onKeyDown](#fn-sequence-js-onkeydown)
+
+<a id="fn-sequence-js-onkeydown"></a>
+**`onKeyDown(evt)`** · function · L53–61
+
+Opens the settings on the last press of the sequence; that press is kept from YouTube.
+
+- **Calls:** [ui/panel/panel.js › isOptionsPanelVisible](ui-panel.md#fn-panel-js-isoptionspanelvisible), [advanceMenuSequence](#fn-sequence-js-advancemenusequence)
+- **Called by:** [at load](#mod-sequence-js)

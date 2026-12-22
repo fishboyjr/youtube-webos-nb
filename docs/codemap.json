@@ -21,7 +21,7 @@
   },
   {
    "path": "core/config-options.js",
-   "lines": 283,
+   "lines": 284,
    "header": "Every setting the app knows about, with its default and the label the options panel shows, plus the value tables the cycle controls choose from. An option's `upgrade(stored)` turns a value an older build stored into this build's (core/config.js applies it when the settings load).",
    "imports": [
     {
@@ -207,6 +207,7 @@
     "features/video-quality/index.js",
     "features/watch/index.js",
     "ui/shortcuts/router.js",
+    "ui/shortcuts/run.js",
     "ui/shortcuts/seek.js",
     "ui/styles/html-classes.js"
    ],
@@ -419,6 +420,7 @@
     "ui/shortcuts/actions.js",
     "ui/shortcuts/playback.js",
     "ui/shortcuts/router.js",
+    "ui/shortcuts/run.js",
     "ui/shortcuts/seek.js"
    ],
    "exports": [
@@ -520,7 +522,8 @@
     "ui/shortcuts/oled.js",
     "ui/shortcuts/playback.js",
     "ui/shortcuts/router.js",
-    "ui/shortcuts/seek.js"
+    "ui/shortcuts/seek.js",
+    "ui/shortcuts/sequence.js"
    ],
    "exports": [
     "REMOTE_KEYS",
@@ -6388,7 +6391,7 @@
   },
   {
    "path": "ui/index.js",
-   "lines": 17,
+   "lines": 26,
    "header": "The settings UI and remote shortcuts: the panel (panel/), the shortcut router (shortcuts/), the <html> classes behind the themes (styles/), the toasts (toast/). This file keeps the settings reachable and greets the user; the features themselves start in userScript.js.",
    "imports": [
     {
@@ -6405,6 +6408,14 @@
     },
     {
      "from": "ui/shortcuts/router.js",
+     "names": []
+    },
+    {
+     "from": "ui/shortcuts/sequence.js",
+     "names": []
+    },
+    {
+     "from": "ui/shortcuts/run.js",
      "names": []
     },
     {
@@ -6703,7 +6714,7 @@
   },
   {
    "path": "ui/panel/pages.js",
-   "lines": 249,
+   "lines": 299,
    "header": "The five pages of the options panel. Each builder returns its page element; the panel appends it and decides when it is built (Main up front, the rest one per frame once the panel is on screen).",
    "imports": [
     {
@@ -6775,12 +6786,14 @@
     }
    ],
    "importedBy": [
-    "ui/panel/panel.js"
+    "ui/panel/panel.js",
+    "ui/shortcuts/run.js"
    ],
    "exports": [
     "buildMainPage",
     "buildSponsorPage",
     "buildDeArrowPage",
+    "RUN_ACTION_EVENT",
     "buildShortcutsPage",
     "buildUITweaksPage"
    ],
@@ -6793,6 +6806,9 @@
     "ui/panel/pages.js#buildSponsorPage",
     "ui/panel/pages.js#buildDeArrowPage",
     "ui/panel/pages.js#buildDeArrowPage.sync",
+    "ui/panel/pages.js#requestAction",
+    "ui/panel/pages.js#actionGrid",
+    "ui/panel/pages.js#buildRemoteActions",
     "ui/panel/pages.js#buildShortcutsPage",
     "ui/panel/pages.js#buildUITweaksPage"
    ]
@@ -6894,7 +6910,9 @@
    ],
    "importedBy": [
     "ui/shortcuts/actions.js",
-    "ui/shortcuts/router.js"
+    "ui/shortcuts/router.js",
+    "ui/shortcuts/run.js",
+    "ui/shortcuts/sequence.js"
    ],
    "exports": [
     "isOptionsPanelVisible",
@@ -6925,7 +6943,7 @@
   },
   {
    "path": "ui/shortcuts/actions.js",
-   "lines": 81,
+   "lines": 83,
    "header": "What each shortcut does. A `global` action runs anywhere, with nothing passed; the others run on a watch or Shorts page with a <video>, which `run` receives. `burst` marks the seeks, which batch rapid presses instead of being debounced.",
    "imports": [
     {
@@ -6990,6 +7008,12 @@
      ]
     },
     {
+     "from": "ui/shortcuts/audio-only.js",
+     "names": [
+      "toggleAudioOnly"
+     ]
+    },
+    {
      "from": "features/sponsorblock/bootstrap.js",
      "names": [
       "getSponsorBlock"
@@ -7004,7 +7028,9 @@
     }
    ],
    "importedBy": [
-    "ui/shortcuts/router.js"
+    "ui/shortcuts/router.js",
+    "ui/shortcuts/run.js",
+    "ui/shortcuts/sequence.js"
    ],
    "exports": [
     "ACTIONS"
@@ -7024,6 +7050,35 @@
     "ui/shortcuts/actions.js#ACTIONS.toggle_subs.run",
     "ui/shortcuts/actions.js#ACTIONS.sb_skip_prev.run",
     "ui/shortcuts/actions.js#ACTIONS.sb_manual_skip.run"
+   ]
+  },
+  {
+   "path": "ui/shortcuts/audio-only.js",
+   "lines": 19,
+   "header": "Audio-Only mode: the video picture is hidden (the sound keeps playing) until it is toggled off again, from a shortcut key or the Remote Actions buttons on the Shortcuts page. The look is a class on <html> (audio-only.css).",
+   "imports": [
+    {
+     "from": "ui/shortcuts/audio-only.css",
+     "names": []
+    },
+    {
+     "from": "ui/toast/index.js",
+     "names": [
+      "showNotification"
+     ]
+    }
+   ],
+   "importedBy": [
+    "ui/shortcuts/actions.js"
+   ],
+   "exports": [
+    "isAudioOnly",
+    "toggleAudioOnly"
+   ],
+   "atLoad": {},
+   "functions": [
+    "ui/shortcuts/audio-only.js#isAudioOnly",
+    "ui/shortcuts/audio-only.js#toggleAudioOnly"
    ]
   },
   {
@@ -7445,6 +7500,69 @@
    ]
   },
   {
+   "path": "ui/shortcuts/run.js",
+   "lines": 28,
+   "header": "Runs a shortcut action from a button rather than a key: the Remote Actions on the Shortcuts page (panel/pages.js), for remotes without colour or number buttons. The buttons send an event, as the panel cannot import this file.",
+   "imports": [
+    {
+     "from": "ui/toast/index.js",
+     "names": [
+      "showNotification"
+     ]
+    },
+    {
+     "from": "core/dom.js",
+     "names": [
+      "getVideo"
+     ]
+    },
+    {
+     "from": "core/page-state.js",
+     "names": [
+      "isWatchPage",
+      "isShortsPage"
+     ]
+    },
+    {
+     "from": "ui/panel/panel.js",
+     "names": [
+      "showOptionsPanel"
+     ]
+    },
+    {
+     "from": "ui/shortcuts/actions.js",
+     "names": [
+      "ACTIONS"
+     ]
+    },
+    {
+     "from": "ui/panel/pages.js",
+     "names": [
+      "RUN_ACTION_EVENT"
+     ]
+    }
+   ],
+   "importedBy": [
+    "ui/index.js"
+   ],
+   "exports": [
+    "runActionFromPanel"
+   ],
+   "atLoad": {
+    "calls": [
+     "ui/shortcuts/run.js#runActionFromPanel"
+    ],
+    "events": {
+     "listen": [
+      "ytaf-run-action"
+     ]
+    }
+   },
+   "functions": [
+    "ui/shortcuts/run.js#runActionFromPanel"
+   ]
+  },
+  {
    "path": "ui/shortcuts/seek.js",
    "lines": 178,
    "header": "Seeking: chapter skips read off the progress bar, and burst seeking that batches rapid presses into one jump.",
@@ -7509,6 +7627,55 @@
     "ui/shortcuts/seek.js#pickChapterTarget",
     "ui/shortcuts/seek.js#doSkipChapter",
     "ui/shortcuts/seek.js#performBurstSeek"
+   ]
+  },
+  {
+   "path": "ui/shortcuts/sequence.js",
+   "lines": 63,
+   "header": "Up, Up, Down, Down on the arrow keys opens the settings, for remotes with no colour buttons (the newer Magic Remotes of webOS 25 and 26 TVs) and for TVs where apps get no number keys. Only while the panel is closed: open, it owns the arrows (panel/keyboard.js), and Back closes it.",
+   "imports": [
+    {
+     "from": "core/remote.js",
+     "names": [
+      "REMOTE_KEYS",
+      "SYNTHETIC_KEY_FLAG"
+     ]
+    },
+    {
+     "from": "ui/panel/panel.js",
+     "names": [
+      "isOptionsPanelVisible"
+     ]
+    },
+    {
+     "from": "ui/shortcuts/actions.js",
+     "names": [
+      "ACTIONS"
+     ]
+    }
+   ],
+   "importedBy": [
+    "ui/index.js"
+   ],
+   "exports": [
+    "MENU_SEQUENCE",
+    "MENU_SEQUENCE_GAP_MS",
+    "advanceMenuSequence"
+   ],
+   "atLoad": {
+    "calls": [
+     "ui/shortcuts/sequence.js#onKeyDown"
+    ],
+    "events": {
+     "listen": [
+      "keydown"
+     ]
+    }
+   },
+   "functions": [
+    "ui/shortcuts/sequence.js#rematch",
+    "ui/shortcuts/sequence.js#advanceMenuSequence",
+    "ui/shortcuts/sequence.js#onKeyDown"
    ]
   },
   {
@@ -7599,11 +7766,13 @@
     "features/video-quality/quality.js",
     "ui/index.js",
     "ui/shortcuts/actions.js",
+    "ui/shortcuts/audio-only.js",
     "ui/shortcuts/bindings.js",
     "ui/shortcuts/helpers.js",
     "ui/shortcuts/oled.js",
     "ui/shortcuts/panels.js",
     "ui/shortcuts/playback.js",
+    "ui/shortcuts/run.js",
     "ui/shortcuts/seek.js"
    ],
    "exports": [
@@ -8566,6 +8735,7 @@
     "features/sponsorblock/index.js#SponsorBlockHandler.bindOrWaitForVideo",
     "features/sponsorblock/index.js#SponsorBlockHandler.updateLabels",
     "ui/shortcuts/router.js#onKeyDown",
+    "ui/shortcuts/run.js#runActionFromPanel",
     "ui/shortcuts/seek.js#doSkipChapter"
    ]
   },
@@ -9116,7 +9286,8 @@
     "features/watch/index.js#Watch.updateVisibility",
     "ui/panel/panel.js#createOptionsPanel.syncPopup",
     "ui/shortcuts/actions.js#ACTIONS.refresh_page.run",
-    "ui/shortcuts/router.js#inScope"
+    "ui/shortcuts/router.js#inScope",
+    "ui/shortcuts/run.js#runActionFromPanel"
    ]
   },
   {
@@ -9136,6 +9307,7 @@
     "ui/shortcuts/actions.js#ACTIONS.refresh_page.run",
     "ui/shortcuts/playback.js#hideControlsAfterPause",
     "ui/shortcuts/router.js#inScope",
+    "ui/shortcuts/run.js#runActionFromPanel",
     "ui/shortcuts/seek.js#skipChapter"
    ]
   },
@@ -22331,6 +22503,7 @@
     "ui/panel/controls/cycle-row.js#createControlRow",
     "ui/panel/controls/cycle-row.js#createControlRow.arrow",
     "ui/panel/controls/section.js#createSection",
+    "ui/panel/pages.js#actionGrid",
     "ui/panel/pages.js#buildDeArrowPage",
     "ui/panel/pages.js#buildMainPage",
     "ui/panel/pages.js#buildShortcutsPage",
@@ -22938,6 +23111,7 @@
    "calledBy": [
     "ui/panel/pages.js#buildDeArrowPage",
     "ui/panel/pages.js#buildMainPage",
+    "ui/panel/pages.js#buildRemoteActions",
     "ui/panel/pages.js#buildUITweaksPage"
    ]
   },
@@ -23425,6 +23599,7 @@
    ],
    "calledBy": [
     "ui/panel/pages.js#buildDeArrowPage",
+    "ui/panel/pages.js#buildRemoteActions",
     "ui/panel/pages.js#buildUITweaksPage"
    ]
   },
@@ -23614,19 +23789,79 @@
    ]
   },
   {
+   "id": "ui/panel/pages.js#requestAction",
+   "name": "requestAction",
+   "kind": "arrow",
+   "params": "name",
+   "exported": false,
+   "lines": [
+    206,
+    207
+   ],
+   "description": "Asks for action `name` to run (shortcuts/run.js listens). An event rather than an import: the runner needs the panel, which imports this file.",
+   "events": {
+    "emit": [
+     "ytaf-run-action"
+    ]
+   },
+   "calledBy": [
+    "ui/panel/pages.js#actionGrid"
+   ]
+  },
+  {
+   "id": "ui/panel/pages.js#actionGrid",
+   "name": "actionGrid",
+   "kind": "arrow",
+   "params": "labels, variant",
+   "exported": false,
+   "lines": [
+    210,
+    221
+   ],
+   "description": "A row of Remote Actions buttons, one per entry of `labels` (action name to label).",
+   "calls": [
+    "ui/dom.js#createElement",
+    "ui/panel/pages.js#requestAction"
+   ],
+   "calledBy": [
+    "ui/panel/pages.js#buildRemoteActions"
+   ]
+  },
+  {
+   "id": "ui/panel/pages.js#buildRemoteActions",
+   "name": "buildRemoteActions",
+   "kind": "function",
+   "params": "",
+   "exported": false,
+   "lines": [
+    227,
+    236
+   ],
+   "description": "The Remote Actions section: a button per action, for remotes without colour or number buttons. Each closes the settings and runs its action (shortcuts/run.js).",
+   "calls": [
+    "ui/panel/controls/section.js#createSection",
+    "ui/panel/pages.js#actionGrid",
+    "ui/panel/pages.js#helpLine"
+   ],
+   "calledBy": [
+    "ui/panel/pages.js#buildShortcutsPage"
+   ]
+  },
+  {
    "id": "ui/panel/pages.js#buildShortcutsPage",
    "name": "buildShortcutsPage",
    "kind": "function",
    "params": "",
    "exported": true,
    "lines": [
-    190,
-    200
+    239,
+    250
    ],
-   "description": "The Shortcuts page: one row per configurable key.",
+   "description": "The Shortcuts page: the Remote Actions buttons, then one row per configurable key.",
    "calls": [
     "ui/dom.js#createElement",
-    "ui/panel/controls/cycle-row.js#createShortcutControl"
+    "ui/panel/controls/cycle-row.js#createShortcutControl",
+    "ui/panel/pages.js#buildRemoteActions"
    ]
   },
   {
@@ -23636,8 +23871,8 @@
    "params": "",
    "exported": true,
    "lines": [
-    207,
-    249
+    257,
+    299
    ],
    "description": "The UI Tweaks page: shelf opacity, previews, titles, rows ahead, Liquid Glass, the theme, the emoji fix on webOS 3/4, and playback speed where the TV can (webOS 23 and newer).",
    "calls": [
@@ -23763,7 +23998,8 @@
    "description": "Whether the options panel is currently shown.",
    "calledBy": [
     "ui/shortcuts/actions.js#ACTIONS.config_menu.run",
-    "ui/shortcuts/router.js#onKeyDown"
+    "ui/shortcuts/router.js#onKeyDown",
+    "ui/shortcuts/sequence.js#onKeyDown"
    ]
   },
   {
@@ -23921,7 +24157,8 @@
    ],
    "calledBy": [
     "ui/panel/panel.js#createOptionsPanel",
-    "ui/shortcuts/actions.js#ACTIONS.config_menu.run"
+    "ui/shortcuts/actions.js#ACTIONS.config_menu.run",
+    "ui/shortcuts/run.js#runActionFromPanel"
    ]
   },
   {
@@ -23943,8 +24180,8 @@
    "params": "fn",
    "exported": false,
    "lines": [
-    18,
-    22
+    19,
+    23
    ],
    "description": "Runs `fn` with the live SponsorBlock handler, or says there is none.",
    "calls": [
@@ -23963,8 +24200,8 @@
    "params": "",
    "exported": false,
    "lines": [
-    30,
-    34
+    31,
+    35
    ],
    "description": "Opens or closes the options panel, ending the OLED overlay first (it would cover the panel).",
    "calls": [
@@ -23981,8 +24218,8 @@
    "params": "",
    "exported": false,
    "lines": [
-    41,
-    44
+    43,
+    46
    ],
    "description": "Soft-reloads the page, except on a player page, where it only says it cannot.",
    "calls": [
@@ -23999,8 +24236,8 @@
    "params": "",
    "exported": false,
    "lines": [
-    54,
-    58
+    56,
+    60
    ],
    "description": "The player lookup is here rather than in the router: only this action needs it, and the fallback is a full-document class-selector walk.",
    "calls": [
@@ -24021,8 +24258,8 @@
    "params": "",
    "exported": false,
    "lines": [
-    65,
-    68
+    67,
+    70
    ],
    "description": "Jumps back to the start of the last SponsorBlock segment passed.",
    "calls": [
@@ -24037,12 +24274,43 @@
    "params": "",
    "exported": false,
    "lines": [
-    72,
-    75
+    74,
+    77
    ],
    "description": "Skips the segment SponsorBlock is offering, or jumps to the highlight.",
    "calls": [
     "ui/shortcuts/actions.js#withSponsorBlock",
+    "ui/toast/index.js#showNotification"
+   ]
+  },
+  {
+   "id": "ui/shortcuts/audio-only.js#isAudioOnly",
+   "name": "isAudioOnly",
+   "kind": "function",
+   "params": "",
+   "exported": true,
+   "lines": [
+    10,
+    12
+   ],
+   "description": "Whether Audio-Only mode is on.",
+   "calledBy": [
+    "ui/shortcuts/audio-only.js#toggleAudioOnly"
+   ]
+  },
+  {
+   "id": "ui/shortcuts/audio-only.js#toggleAudioOnly",
+   "name": "toggleAudioOnly",
+   "kind": "function",
+   "params": "",
+   "exported": true,
+   "lines": [
+    15,
+    19
+   ],
+   "description": "Turns Audio-Only mode on or off, and says which.",
+   "calls": [
+    "ui/shortcuts/audio-only.js#isAudioOnly",
     "ui/toast/index.js#showNotification"
    ]
   },
@@ -24615,6 +24883,28 @@
    ]
   },
   {
+   "id": "ui/shortcuts/run.js#runActionFromPanel",
+   "name": "runActionFromPanel",
+   "kind": "function",
+   "params": "name",
+   "exported": true,
+   "lines": [
+    15,
+    26
+   ],
+   "description": "Closes the settings and runs action `name`, as its key would: a global one anywhere, the others only with a video playing (said otherwise).",
+   "calls": [
+    "core/dom.js#getVideo",
+    "core/page-state.js#isShortsPage",
+    "core/page-state.js#isWatchPage",
+    "ui/panel/panel.js#showOptionsPanel",
+    "ui/toast/index.js#showNotification"
+   ],
+   "calledBy": [
+    "ui/shortcuts/run.js#(top level)"
+   ]
+  },
+  {
    "id": "ui/shortcuts/seek.js#getChapterEls",
    "name": "getChapterEls",
    "kind": "function",
@@ -24752,6 +25042,58 @@
    ],
    "calledBy": [
     "ui/shortcuts/actions.js#(top level)"
+   ]
+  },
+  {
+   "id": "ui/shortcuts/sequence.js#rematch",
+   "name": "rematch",
+   "kind": "function",
+   "params": "count, keyCode",
+   "exported": false,
+   "lines": [
+    27,
+    37
+   ],
+   "description": "How much of the sequence the presses so far end with, after `keyCode` broke a match of `count`: the longest start of the sequence that the last presses spell (Up, Up, Up is still Up, Up).",
+   "calledBy": [
+    "ui/shortcuts/sequence.js#advanceMenuSequence"
+   ]
+  },
+  {
+   "id": "ui/shortcuts/sequence.js#advanceMenuSequence",
+   "name": "advanceMenuSequence",
+   "kind": "function",
+   "params": "keyCode, now",
+   "exported": true,
+   "lines": [
+    43,
+    50
+   ],
+   "description": "Advances the sequence with one keydown; true when it completes. A key outside the sequence, or a pause, starts it over.",
+   "calls": [
+    "ui/shortcuts/sequence.js#rematch"
+   ],
+   "calledBy": [
+    "ui/shortcuts/sequence.js#onKeyDown"
+   ]
+  },
+  {
+   "id": "ui/shortcuts/sequence.js#onKeyDown",
+   "name": "onKeyDown",
+   "kind": "function",
+   "params": "evt",
+   "exported": false,
+   "lines": [
+    53,
+    61
+   ],
+   "description": "Opens the settings on the last press of the sequence; that press is kept from YouTube.",
+   "calls": [
+    "ui/panel/panel.js#isOptionsPanelVisible",
+    "ui/shortcuts/sequence.js#advanceMenuSequence"
+   ],
+   "calledBy": [
+    "ui/shortcuts/sequence.js#(top level)"
    ]
   },
   {
@@ -25005,6 +25347,7 @@
     "ui/shortcuts/actions.js#ACTIONS.sb_manual_skip.run",
     "ui/shortcuts/actions.js#ACTIONS.sb_skip_prev.run",
     "ui/shortcuts/actions.js#withSponsorBlock",
+    "ui/shortcuts/audio-only.js#toggleAudioOnly",
     "ui/shortcuts/bindings.js#ensureMenuKey",
     "ui/shortcuts/helpers.js#announcePressed",
     "ui/shortcuts/oled.js#toggleOledOverlay",
@@ -25012,6 +25355,7 @@
     "ui/shortcuts/panels.js#togglePanelButton",
     "ui/shortcuts/playback.js#notifyPlayPause",
     "ui/shortcuts/playback.js#toggleSubtitles",
+    "ui/shortcuts/run.js#runActionFromPanel",
     "ui/shortcuts/seek.js#doSkipChapter",
     "ui/shortcuts/seek.js#performBurstSeek"
    ]
@@ -28269,7 +28613,8 @@
     "features/thumbnail-quality/index.js#(top level)",
     "ui/panel/keyboard.js#createPanelKeyboard.attach",
     "ui/panel/keyboard.js#swallowUntilReleased",
-    "ui/shortcuts/router.js#(top level)"
+    "ui/shortcuts/router.js#(top level)",
+    "ui/shortcuts/sequence.js#(top level)"
    ]
   },
   "keyup": {
@@ -28400,6 +28745,14 @@
    ],
    "emit": [
     "core/page-state.js#updatePageState"
+   ]
+  },
+  "ytaf-run-action": {
+   "listen": [
+    "ui/shortcuts/run.js#(top level)"
+   ],
+   "emit": [
+    "ui/panel/pages.js#requestAction"
    ]
   }
  },

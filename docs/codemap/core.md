@@ -25,7 +25,7 @@ Visits every object under `root` (itself included) breadth first, down to `maxDe
 
 > Every setting the app knows about, with its default and the label the options panel shows, plus the value tables the cycle controls choose from. An option's `upgrade(stored)` turns a value an older build stored into this build's (core/config.js applies it when the settings load).
 
-283 lines · imports [core/text.js](#mod-text-js) · imported by [core/config.js](#mod-config-js), [ui/panel/pages.js](ui-panel.md#mod-pages-js), [ui/shortcuts/bindings.js](ui-shortcuts.md#mod-bindings-js)
+284 lines · imports [core/text.js](#mod-text-js) · imported by [core/config.js](#mod-config-js), [ui/panel/pages.js](ui-panel.md#mod-pages-js), [ui/shortcuts/bindings.js](ui-shortcuts.md#mod-bindings-js)
 
 **At load:**
 
@@ -201,7 +201,7 @@ Undoes everything added, newest first.
 
 > DOM helpers shared by the features: the cached &lt;video> lookup, waiting for a node to appear, and a plain debounce.
 
-137 lines · imported by [features/return-dislike/panel-observer.js](features-return-dislike.md#mod-panel-observer-js), [features/screensaver-fix/index.js](features-screensaver-fix.md#mod-index-js), [features/sponsorblock/bar.js](features-sponsorblock.md#mod-bar-js), [features/sponsorblock/index.js](features-sponsorblock.md#mod-index-js), [features/video-quality/index.js](features-video-quality.md#mod-index-js), [features/watch/index.js](features-watch.md#mod-index-js), [ui/shortcuts/router.js](ui-shortcuts.md#mod-router-js), [ui/shortcuts/seek.js](ui-shortcuts.md#mod-seek-js), [ui/styles/html-classes.js](ui-styles.md#mod-html-classes-js)
+137 lines · imported by [features/return-dislike/panel-observer.js](features-return-dislike.md#mod-panel-observer-js), [features/screensaver-fix/index.js](features-screensaver-fix.md#mod-index-js), [features/sponsorblock/bar.js](features-sponsorblock.md#mod-bar-js), [features/sponsorblock/index.js](features-sponsorblock.md#mod-index-js), [features/video-quality/index.js](features-video-quality.md#mod-index-js), [features/watch/index.js](features-watch.md#mod-index-js), [ui/shortcuts/router.js](ui-shortcuts.md#mod-router-js), [ui/shortcuts/run.js](ui-shortcuts.md#mod-run-js), [ui/shortcuts/seek.js](ui-shortcuts.md#mod-seek-js), [ui/styles/html-classes.js](ui-styles.md#mod-html-classes-js)
 
 **At load:**
 
@@ -212,7 +212,7 @@ Undoes everything added, newest first.
 
 The page's &lt;video> element, cached while it stays in the document.
 
-- **Called by:** [features/screensaver-fix/index.js › findWatchVideo](features-screensaver-fix.md#fn-index-js-findwatchvideo), [features/sponsorblock/index.js › SponsorBlockHandler.bindOrWaitForVideo](features-sponsorblock.md#fn-index-js-sponsorblockhandler-bindorwaitforvideo), [features/sponsorblock/index.js › SponsorBlockHandler.updateLabels](features-sponsorblock.md#fn-index-js-sponsorblockhandler-updatelabels), [ui/shortcuts/router.js › onKeyDown](ui-shortcuts.md#fn-router-js-onkeydown), [ui/shortcuts/seek.js › doSkipChapter](ui-shortcuts.md#fn-seek-js-doskipchapter)
+- **Called by:** [features/screensaver-fix/index.js › findWatchVideo](features-screensaver-fix.md#fn-index-js-findwatchvideo), [features/sponsorblock/index.js › SponsorBlockHandler.bindOrWaitForVideo](features-sponsorblock.md#fn-index-js-sponsorblockhandler-bindorwaitforvideo), [features/sponsorblock/index.js › SponsorBlockHandler.updateLabels](features-sponsorblock.md#fn-index-js-sponsorblockhandler-updatelabels), [ui/shortcuts/router.js › onKeyDown](ui-shortcuts.md#fn-router-js-onkeydown), [ui/shortcuts/run.js › runActionFromPanel](ui-shortcuts.md#fn-run-js-runactionfrompanel), [ui/shortcuts/seek.js › doSkipChapter](ui-shortcuts.md#fn-seek-js-doskipchapter)
 - **Browser:** `querySelector`
 
 <a id="fn-dom-js-polluntil"></a>
@@ -466,7 +466,7 @@ console.error with the module prefix; always printed.
 
 > Which kind of page the leanback app is showing, derived from the body class and published as the `ytaf-page-update` window event.
 
-73 lines · imports [core/selectors.js](#mod-selectors-js) · imported by [features/adblock/parse-hook.js](features-adblock.md#mod-parse-hook-js), [features/screensaver-fix/index.js](features-screensaver-fix.md#mod-index-js), [features/video-quality/index.js](features-video-quality.md#mod-index-js), [features/watch/index.js](features-watch.md#mod-index-js), [ui/panel/panel.js](ui-panel.md#mod-panel-js), [ui/shortcuts/actions.js](ui-shortcuts.md#mod-actions-js), [ui/shortcuts/playback.js](ui-shortcuts.md#mod-playback-js), [ui/shortcuts/router.js](ui-shortcuts.md#mod-router-js), [ui/shortcuts/seek.js](ui-shortcuts.md#mod-seek-js)
+73 lines · imports [core/selectors.js](#mod-selectors-js) · imported by [features/adblock/parse-hook.js](features-adblock.md#mod-parse-hook-js), [features/screensaver-fix/index.js](features-screensaver-fix.md#mod-index-js), [features/video-quality/index.js](features-video-quality.md#mod-index-js), [features/watch/index.js](features-watch.md#mod-index-js), [ui/panel/panel.js](ui-panel.md#mod-panel-js), [ui/shortcuts/actions.js](ui-shortcuts.md#mod-actions-js), [ui/shortcuts/playback.js](ui-shortcuts.md#mod-playback-js), [ui/shortcuts/router.js](ui-shortcuts.md#mod-router-js), [ui/shortcuts/run.js](ui-shortcuts.md#mod-run-js), [ui/shortcuts/seek.js](ui-shortcuts.md#mod-seek-js)
 
 **At load:**
 
@@ -496,14 +496,14 @@ Watches the body's class attribute and reads the initial page state; runs once t
 
 Whether the watch (video player) page is showing.
 
-- **Called by:** [features/screensaver-fix/index.js › classifyPage](features-screensaver-fix.md#fn-index-js-classifypage), [features/video-quality/index.js › handleNavigation](features-video-quality.md#fn-index-js-handlenavigation), [features/watch/index.js › Watch.updateVisibility](features-watch.md#fn-index-js-watch-updatevisibility), [ui/panel/panel.js › createOptionsPanel.syncPopup](ui-panel.md#fn-panel-js-createoptionspanel-syncpopup), [ui/shortcuts/actions.js › ACTIONS.refresh_page.run](ui-shortcuts.md#fn-actions-js-actions-refresh-page-run), [ui/shortcuts/router.js › inScope](ui-shortcuts.md#fn-router-js-inscope)
+- **Called by:** [features/screensaver-fix/index.js › classifyPage](features-screensaver-fix.md#fn-index-js-classifypage), [features/video-quality/index.js › handleNavigation](features-video-quality.md#fn-index-js-handlenavigation), [features/watch/index.js › Watch.updateVisibility](features-watch.md#fn-index-js-watch-updatevisibility), [ui/panel/panel.js › createOptionsPanel.syncPopup](ui-panel.md#fn-panel-js-createoptionspanel-syncpopup), [ui/shortcuts/actions.js › ACTIONS.refresh_page.run](ui-shortcuts.md#fn-actions-js-actions-refresh-page-run), [ui/shortcuts/router.js › inScope](ui-shortcuts.md#fn-router-js-inscope), [ui/shortcuts/run.js › runActionFromPanel](ui-shortcuts.md#fn-run-js-runactionfrompanel)
 
 <a id="fn-page-state-js-isshortspage"></a>
 **`isShortsPage()`** · arrow, exported · L71–71
 
 Whether the Shorts player is showing.
 
-- **Called by:** [features/adblock/parse-hook.js › filterResponse](features-adblock.md#fn-parse-hook-js-filterresponse), [features/screensaver-fix/index.js › classifyPage](features-screensaver-fix.md#fn-index-js-classifypage), [ui/shortcuts/actions.js › ACTIONS.refresh_page.run](ui-shortcuts.md#fn-actions-js-actions-refresh-page-run), [ui/shortcuts/playback.js › hideControlsAfterPause](ui-shortcuts.md#fn-playback-js-hidecontrolsafterpause), [ui/shortcuts/router.js › inScope](ui-shortcuts.md#fn-router-js-inscope), [ui/shortcuts/seek.js › skipChapter](ui-shortcuts.md#fn-seek-js-skipchapter)
+- **Called by:** [features/adblock/parse-hook.js › filterResponse](features-adblock.md#fn-parse-hook-js-filterresponse), [features/screensaver-fix/index.js › classifyPage](features-screensaver-fix.md#fn-index-js-classifypage), [ui/shortcuts/actions.js › ACTIONS.refresh_page.run](ui-shortcuts.md#fn-actions-js-actions-refresh-page-run), [ui/shortcuts/playback.js › hideControlsAfterPause](ui-shortcuts.md#fn-playback-js-hidecontrolsafterpause), [ui/shortcuts/router.js › inScope](ui-shortcuts.md#fn-router-js-inscope), [ui/shortcuts/run.js › runActionFromPanel](ui-shortcuts.md#fn-run-js-runactionfrompanel), [ui/shortcuts/seek.js › skipChapter](ui-shortcuts.md#fn-seek-js-skipchapter)
 
 <a id="fn-page-state-js-issearchpage"></a>
 **`isSearchPage()`** · arrow, exported · L73–73
@@ -588,7 +588,7 @@ The body class and the hash are settled half a second after the document is.
 
 > The remote control: key codes, the colour-key lookup, and synthetic key presses dispatched on the app's behalf.
 
-114 lines · imports [core/log.js](#mod-log-js) · imported by [features/auto-login/whos-watching.js](features-auto-login.md#mod-whos-watching-js), [features/return-dislike/navigation.js](features-return-dislike.md#mod-navigation-js), [features/return-dislike/panel-dom.js](features-return-dislike.md#mod-panel-dom-js), [features/screensaver-fix/shorts-keep-alive.js](features-screensaver-fix.md#mod-shorts-keep-alive-js), [features/video-quality/kickstart.js](features-video-quality.md#mod-kickstart-js), [ui/panel/controls/cycle-row.js](ui-panel.md#mod-controls-cycle-row-js), [ui/panel/keyboard.js](ui-panel.md#mod-keyboard-js), [ui/shortcuts/bindings.js](ui-shortcuts.md#mod-bindings-js), [ui/shortcuts/helpers.js](ui-shortcuts.md#mod-helpers-js), [ui/shortcuts/oled.js](ui-shortcuts.md#mod-oled-js), [ui/shortcuts/playback.js](ui-shortcuts.md#mod-playback-js), [ui/shortcuts/router.js](ui-shortcuts.md#mod-router-js), [ui/shortcuts/seek.js](ui-shortcuts.md#mod-seek-js)
+114 lines · imports [core/log.js](#mod-log-js) · imported by [features/auto-login/whos-watching.js](features-auto-login.md#mod-whos-watching-js), [features/return-dislike/navigation.js](features-return-dislike.md#mod-navigation-js), [features/return-dislike/panel-dom.js](features-return-dislike.md#mod-panel-dom-js), [features/screensaver-fix/shorts-keep-alive.js](features-screensaver-fix.md#mod-shorts-keep-alive-js), [features/video-quality/kickstart.js](features-video-quality.md#mod-kickstart-js), [ui/panel/controls/cycle-row.js](ui-panel.md#mod-controls-cycle-row-js), [ui/panel/keyboard.js](ui-panel.md#mod-keyboard-js), [ui/shortcuts/bindings.js](ui-shortcuts.md#mod-bindings-js), [ui/shortcuts/helpers.js](ui-shortcuts.md#mod-helpers-js), [ui/shortcuts/oled.js](ui-shortcuts.md#mod-oled-js), [ui/shortcuts/playback.js](ui-shortcuts.md#mod-playback-js), [ui/shortcuts/router.js](ui-shortcuts.md#mod-router-js), [ui/shortcuts/seek.js](ui-shortcuts.md#mod-seek-js), [ui/shortcuts/sequence.js](ui-shortcuts.md#mod-sequence-js)
 
 **At load:**
 

@@ -1,0 +1,9 @@
+/* Audio-Only mode (audio-only.js): the picture is hidden, the sound plays on,
+   and YouTube's own audio-mode artwork is darkened as well. */
+.ytaf-audio-only video {
+  visibility: hidden !important;
+}
+
+.ytaf-audio-only .ytLrAudioPlayerOverlayAudioMode {
+  filter: brightness(0) !important;
+}

@@ -5,6 +5,8 @@
 import { showNotification } from './toast/index.js';
 import { ensureMenuKey } from './shortcuts/bindings.js';
 import './shortcuts/router.js';
+import './shortcuts/sequence.js';
+import './shortcuts/run.js';
 import { initHtmlClasses } from './styles/html-classes.js';
 import './styles/yt-fixes.css';
 
@@ -14,4 +16,11 @@ const menuKey = ensureMenuKey(false).key;
 
 initHtmlClasses();
 
-setTimeout(() => showNotification(`Press [${menuKey.toUpperCase()}] to open the settings`), 2000);
+setTimeout(
+  () =>
+    showNotification(
+      `Press [${menuKey.toUpperCase()}] or Up, Up, Down, Down to open the settings`,
+      5000
+    ),
+  2000
+);
