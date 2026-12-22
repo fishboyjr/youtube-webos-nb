@@ -11,6 +11,7 @@ import { playPause, toggleSubtitles } from './playback.js';
 import { toggleComments, toggleDescription, saveToPlaylist } from './panels.js';
 import { refreshPage } from './page.js';
 import { toggleOledOverlay, isOledOverlayActive } from './oled.js';
+import { toggleAudioOnly } from './audio-only.js';
 import { getSponsorBlock } from '../../features/sponsorblock/bootstrap.js';
 import { stepSpeed, resetSpeed } from '../../features/playback-speed/index.js';
 
@@ -34,6 +35,7 @@ export const ACTIONS = {
     }
   },
   oled_toggle: { global: true, run: toggleOledOverlay },
+  audio_only: { global: true, run: toggleAudioOnly },
   refresh_page: {
     // Global rather than browse-only, so the press on a player page is answered.
     global: true,

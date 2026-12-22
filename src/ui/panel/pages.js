@@ -186,13 +186,63 @@ export function buildDeArrowPage() {
 }
 
 // --- Page 4: Shortcuts ---
-/** The Shortcuts page: one row per configurable key. */
+// The event a Remote Actions button sends, with the action name (shortcuts/run.js).
+export const RUN_ACTION_EVENT = 'ytaf-run-action';
+// The actions the Remote Actions section offers as buttons, with their short
+// labels: the ones with no control of YouTube's own, which otherwise need a
+// colour or number key. The speed ones on a row of their own, where the TV can.
+const REMOTE_ACTIONS = {
+  audio_only: 'Audio-Only Mode',
+  oled_toggle: 'OLED Black Screen',
+  sb_manual_skip: 'SponsorBlock Skip / Highlight',
+  sb_skip_prev: 'Back to Last Segment'
+};
+const SPEED_ACTIONS = { speed_down: 'Speed -', speed_reset: 'Speed 1x', speed_up: 'Speed +' };
+
+/**
+ * Asks for action `name` to run (shortcuts/run.js listens). An event rather than an import: the
+ * runner needs the panel, which imports this file.
+ */
+const requestAction = (name) =>
+  document.dispatchEvent(new CustomEvent(RUN_ACTION_EVENT, { detail: name }));
+
+/** A row of Remote Actions buttons, one per entry of `labels` (action name to label). */
+const actionGrid = (labels, variant) =>
+  createElement(
+    'div',
+    { class: 'ytaf-action-grid ' + variant },
+    ...Object.keys(labels).map((name) =>
+      createElement('button', {
+        class: 'ytaf-action-btn',
+        text: labels[name],
+        events: { click: () => requestAction(name) }
+      })
+    )
+  );
+
+/**
+ * The Remote Actions section: a button per action, for remotes without colour or number buttons.
+ * Each closes the settings and runs its action (shortcuts/run.js).
+ */
+function buildRemoteActions() {
+  const rows = [actionGrid(REMOTE_ACTIONS, 'ytaf-action-grid-2')];
+  if (playbackSpeedSupported) rows.push(actionGrid(SPEED_ACTIONS, 'ytaf-action-grid-3'));
+  rows.push(
+    helpLine(
+      'Open the settings with Up, Up, Down, Down. The OLED black screen ends the same way, or with its key.'
+    )
+  );
+  return createSection('Remote Actions', rows, 'ytaf-section-actions');
+}
+
+/** The Shortcuts page: the Remote Actions buttons, then one row per configurable key. */
 export function buildShortcutsPage() {
   const pageShortcuts = createElement('div', {
     class: 'ytaf-settings-page',
     id: 'ytaf-page-shortcuts',
     style: { display: 'none' }
   });
+  pageShortcuts.appendChild(buildRemoteActions());
   SHORTCUT_KEYS.forEach((key) => {
     pageShortcuts.appendChild(createShortcutControl(key));
   });

@@ -255,7 +255,7 @@ The shelf opacity applies under OLED-Care Mode only (ui/styles/html-classes.js).
 A titled group of rows; `variant` adds a class (ytaf-section-2col lays the rows out in two columns).
 
 - **Calls:** [ui/dom.js › createElement](ui.md#fn-dom-js-createelement)
-- **Called by:** [ui/panel/pages.js › buildDeArrowPage](#fn-pages-js-builddearrowpage), [ui/panel/pages.js › buildMainPage](#fn-pages-js-buildmainpage), [ui/panel/pages.js › buildUITweaksPage](#fn-pages-js-builduitweakspage)
+- **Called by:** [ui/panel/pages.js › buildDeArrowPage](#fn-pages-js-builddearrowpage), [ui/panel/pages.js › buildMainPage](#fn-pages-js-buildmainpage), [ui/panel/pages.js › buildRemoteActions](#fn-pages-js-buildremoteactions), [ui/panel/pages.js › buildUITweaksPage](#fn-pages-js-builduitweakspage)
 
 <a id="mod-focus-trap-js"></a>
 
@@ -473,7 +473,7 @@ Stops handling keys (the panel closed).
 
 > The five pages of the options panel. Each builder returns its page element; the panel appends it and decides when it is built (Main up front, the rest one per frame once the panel is on screen).
 
-249 lines · imports [core/config.js](core.md#mod-config-js), [features/dearrow/index.js](features-dearrow.md#mod-index-js), [features/playback-speed/index.js](features-playback-speed.md#mod-index-js), [core/guest-mode.js](core.md#mod-guest-mode-js), [core/webos.js](core.md#mod-webos-js), [ui/dom.js](ui.md#mod-dom-js), [core/config-options.js](core.md#mod-config-options-js), [ui/panel/controls/index.js](#mod-controls-index-js) · imported by [ui/panel/panel.js](#mod-panel-js)
+299 lines · imports [core/config.js](core.md#mod-config-js), [features/dearrow/index.js](features-dearrow.md#mod-index-js), [features/playback-speed/index.js](features-playback-speed.md#mod-index-js), [core/guest-mode.js](core.md#mod-guest-mode-js), [core/webos.js](core.md#mod-webos-js), [ui/dom.js](ui.md#mod-dom-js), [core/config-options.js](core.md#mod-config-options-js), [ui/panel/controls/index.js](#mod-controls-index-js) · imported by [ui/panel/panel.js](#mod-panel-js), [ui/shortcuts/run.js](ui-shortcuts.md#mod-run-js)
 
 <a id="fn-pages-js-helpline"></a>
 **`helpLine(text)`** · arrow · L34–34
@@ -481,7 +481,7 @@ Stops handling keys (the panel closed).
 A line of small help text under a row.
 
 - **Calls:** [ui/dom.js › createElement](ui.md#fn-dom-js-createelement)
-- **Called by:** [buildDeArrowPage](#fn-pages-js-builddearrowpage), [buildUITweaksPage](#fn-pages-js-builduitweakspage)
+- **Called by:** [buildDeArrowPage](#fn-pages-js-builddearrowpage), [buildRemoteActions](#fn-pages-js-buildremoteactions), [buildUITweaksPage](#fn-pages-js-builduitweakspage)
 
 <a id="fn-pages-js-footnote"></a>
 **`footNote(text)`** · arrow · L37–37
@@ -533,15 +533,39 @@ Greys out the rows while DeArrow is off, and the fallback while crowdsourced thu
 - **Called by:** [buildDeArrowPage](#fn-pages-js-builddearrowpage)
 - **Settings:** reads `enableDeArrow`, `dearrowCrowdThumbnails`
 
+<a id="fn-pages-js-requestaction"></a>
+**`requestAction(name)`** · arrow · L206–207
+
+Asks for action `name` to run (shortcuts/run.js listens). An event rather than an import: the runner needs the panel, which imports this file.
+
+- **Called by:** [actionGrid](#fn-pages-js-actiongrid)
+- **Events:** creates `ytaf-run-action`
+
+<a id="fn-pages-js-actiongrid"></a>
+**`actionGrid(labels, variant)`** · arrow · L210–221
+
+A row of Remote Actions buttons, one per entry of `labels` (action name to label).
+
+- **Calls:** [ui/dom.js › createElement](ui.md#fn-dom-js-createelement), [requestAction](#fn-pages-js-requestaction)
+- **Called by:** [buildRemoteActions](#fn-pages-js-buildremoteactions)
+
+<a id="fn-pages-js-buildremoteactions"></a>
+**`buildRemoteActions()`** · function · L227–236
+
+The Remote Actions section: a button per action, for remotes without colour or number buttons. Each closes the settings and runs its action (shortcuts/run.js).
+
+- **Calls:** [ui/panel/controls/section.js › createSection](#fn-controls-section-js-createsection), [actionGrid](#fn-pages-js-actiongrid), [helpLine](#fn-pages-js-helpline)
+- **Called by:** [buildShortcutsPage](#fn-pages-js-buildshortcutspage)
+
 <a id="fn-pages-js-buildshortcutspage"></a>
-**`buildShortcutsPage()`** · function, exported · L190–200
+**`buildShortcutsPage()`** · function, exported · L239–250
 
-The Shortcuts page: one row per configurable key.
+The Shortcuts page: the Remote Actions buttons, then one row per configurable key.
 
-- **Calls:** [ui/dom.js › createElement](ui.md#fn-dom-js-createelement), [ui/panel/controls/cycle-row.js › createShortcutControl](#fn-controls-cycle-row-js-createshortcutcontrol)
+- **Calls:** [ui/dom.js › createElement](ui.md#fn-dom-js-createelement), [ui/panel/controls/cycle-row.js › createShortcutControl](#fn-controls-cycle-row-js-createshortcutcontrol), [buildRemoteActions](#fn-pages-js-buildremoteactions)
 
 <a id="fn-pages-js-builduitweakspage"></a>
-**`buildUITweaksPage()`** · function, exported · L207–249
+**`buildUITweaksPage()`** · function, exported · L257–299
 
 The UI Tweaks page: shelf opacity, previews, titles, rows ahead, Liquid Glass, the theme, the emoji fix on webOS 3/4, and playback speed where the TV can (webOS 23 and newer).
 
@@ -554,7 +578,7 @@ The UI Tweaks page: shelf opacity, previews, titles, rows ahead, Liquid Glass, t
 
 > The options panel: the container and its tab menu, showing and hiding it and keeping focus inside it.
 
-296 lines · imports [core/config.js](core.md#mod-config-js), [core/page-state.js](core.md#mod-page-state-js), [features/sponsorblock/popup.js](features-sponsorblock.md#mod-popup-js), [ui/dom.js](ui.md#mod-dom-js), [ui/panel/pages.js](#mod-pages-js), [ui/panel/keyboard.js](#mod-keyboard-js), [ui/panel/focus-trap.js](#mod-focus-trap-js), [core/log.js](core.md#mod-log-js), [ui/shortcuts/bindings.js](ui-shortcuts.md#mod-bindings-js), [core/version.js](core.md#mod-version-js) · imported by [ui/shortcuts/actions.js](ui-shortcuts.md#mod-actions-js), [ui/shortcuts/router.js](ui-shortcuts.md#mod-router-js)
+296 lines · imports [core/config.js](core.md#mod-config-js), [core/page-state.js](core.md#mod-page-state-js), [features/sponsorblock/popup.js](features-sponsorblock.md#mod-popup-js), [ui/dom.js](ui.md#mod-dom-js), [ui/panel/pages.js](#mod-pages-js), [ui/panel/keyboard.js](#mod-keyboard-js), [ui/panel/focus-trap.js](#mod-focus-trap-js), [core/log.js](core.md#mod-log-js), [ui/shortcuts/bindings.js](ui-shortcuts.md#mod-bindings-js), [core/version.js](core.md#mod-version-js) · imported by [ui/shortcuts/actions.js](ui-shortcuts.md#mod-actions-js), [ui/shortcuts/router.js](ui-shortcuts.md#mod-router-js), [ui/shortcuts/run.js](ui-shortcuts.md#mod-run-js), [ui/shortcuts/sequence.js](ui-shortcuts.md#mod-sequence-js)
 
 **At load:**
 
@@ -604,7 +628,7 @@ The tab bar: a button per page, the first one active; `onPick(index)` on a click
 
 Whether the options panel is currently shown.
 
-- **Called by:** [ui/shortcuts/actions.js › ACTIONS.config_menu.run](ui-shortcuts.md#fn-actions-js-actions-config-menu-run), [ui/shortcuts/router.js › onKeyDown](ui-shortcuts.md#fn-router-js-onkeydown)
+- **Called by:** [ui/shortcuts/actions.js › ACTIONS.config_menu.run](ui-shortcuts.md#fn-actions-js-actions-config-menu-run), [ui/shortcuts/router.js › onKeyDown](ui-shortcuts.md#fn-router-js-onkeydown), [ui/shortcuts/sequence.js › onKeyDown](ui-shortcuts.md#fn-sequence-js-onkeydown)
 
 <a id="fn-panel-js-createheading"></a>
 **`createHeading(afterToggle)`** · function · L122–153
@@ -665,7 +689,7 @@ The tab button of the open page.
 Opens (building it the first time) or closes the options panel, with its keyboard handler, focus trap and popup. Toggles are ignored for 500 ms after the first build.
 
 - **Calls:** [createOptionsPanel](#fn-panel-js-createoptionspanel), [ui/shortcuts/bindings.js › ensureMenuKey](ui-shortcuts.md#fn-bindings-js-ensuremenukey)
-- **Called by:** [createOptionsPanel](#fn-panel-js-createoptionspanel), [ui/shortcuts/actions.js › ACTIONS.config_menu.run](ui-shortcuts.md#fn-actions-js-actions-config-menu-run)
+- **Called by:** [createOptionsPanel](#fn-panel-js-createoptionspanel), [ui/shortcuts/actions.js › ACTIONS.config_menu.run](ui-shortcuts.md#fn-actions-js-actions-config-menu-run), [ui/shortcuts/run.js › runActionFromPanel](ui-shortcuts.md#fn-run-js-runactionfrompanel)
 - **Browser:** `setTimeout`
 
 <a id="fn-panel-js-window-ytaf-paneltakestoggles"></a>

@@ -2,7 +2,7 @@
 
 Generated from the source by `tools/codemap.mjs`; do not edit it by hand. After changing code, run `npm run codemap` (`npm test` fails while the map is out of date). A function's description is the comment right above it in the source: improve it there.
 
-**167 modules, 1045 named functions**, 784 of them described (the perf monitor in `src/dev/` is a development tool, not in release builds, and is listed in short form). This page is the index; each folder has a page in [codemap/](codemap/) with every function of its modules. The overview (boot order, the hooks, how a response flows through the filters) is [ARCHITECTURE.md](ARCHITECTURE.md); the same data for scripts is [codemap.json](codemap.json).
+**170 modules, 1054 named functions**, 793 of them described (the perf monitor in `src/dev/` is a development tool, not in release builds, and is listed in short form). This page is the index; each folder has a page in [codemap/](codemap/) with every function of its modules. The overview (boot order, the hooks, how a response flows through the filters) is [ARCHITECTURE.md](ARCHITECTURE.md); the same data for scripts is [codemap.json](codemap.json).
 
 How to read it:
 
@@ -22,7 +22,7 @@ How to read it:
 | Module | Lines | Functions | What it is |
 | --- | ---: | ---: | --- |
 | [core/bounded-search.js](codemap/core.md#mod-bounded-search-js) | 27 | 1 | One bounded breadth-first walk, for the lookups that fall back on searching a parsed response or a request body when a known path misses (features/adblock/search.js, features/adblock/stringify-hook.ts). |
-| [core/config-options.js](codemap/core.md#mod-config-options-js) | 283 | 0 | Every setting the app knows about, with its default and the label the options panel shows, plus the value tables the cycle controls choose from. |
+| [core/config-options.js](codemap/core.md#mod-config-options-js) | 284 | 0 | Every setting the app knows about, with its default and the label the options panel shows, plus the value tables the cycle controls choose from. |
 | [core/config.js](codemap/core.md#mod-config-js) | 168 | 14 | Persisted settings: one localStorage entry, read into memory once, written back debounced, with change listeners per key. |
 | [core/disposables.js](codemap/core.md#mod-disposables-js) | 31 | 6 | What an instance registers and must undo on destroy, in one bag: listeners, observers, timers and any other undo. |
 | [core/dom.js](codemap/core.md#mod-dom-js) | 137 | 10 | DOM helpers shared by the features: the cached &lt;video> lookup, waiting for a node to appear, and a plain debounce. |
@@ -158,7 +158,7 @@ How to read it:
 | [polyfills/url-search-params.js](codemap/polyfills.md#mod-url-search-params-js) | 276 | 22 | URLSearchParams and url.searchParams (Chrome 49/51), urlencoded serialiser only. |
 | [ui/dom.js](codemap/ui.md#mod-dom-js) | 36 | 1 | The element factory the UI builds with: the options panel and its pages, the toasts, the OLED overlay and the SponsorBlock popup. |
 | [ui/hide-controls.js](codemap/ui.md#mod-hide-controls-js) | 52 | 2 | Keeps YouTube's controls bar, the player shadows and the clock out of sight for a moment: a pause (ui/shortcuts/playback.js) and the webOS 25 kick (features/video-quality/kickstart.js) both raise the bar. |
-| [ui/index.js](codemap/ui.md#mod-index-js) | 17 | 0 | The settings UI and remote shortcuts: the panel (panel/), the shortcut router (shortcuts/), the &lt;html> classes behind the themes (styles/), the toasts (toast/). |
+| [ui/index.js](codemap/ui.md#mod-index-js) | 26 | 0 | The settings UI and remote shortcuts: the panel (panel/), the shortcut router (shortcuts/), the &lt;html> classes behind the themes (styles/), the toasts (toast/). |
 | [ui/panel/controls/checkbox.js](codemap/ui-panel.md#mod-controls-checkbox-js) | 47 | 2 | A checkbox row bound to a config key, and greying a row out. |
 | [ui/panel/controls/color-picker.js](codemap/ui-panel.md#mod-controls-color-picker-js) | 45 | 1 | The colour picker beside a SponsorBlock category row: a reset button and the native colour input, bound to the category's colour key. |
 | [ui/panel/controls/cycle-row.js](codemap/ui-panel.md#mod-controls-cycle-row-js) | 238 | 22 | The left/right cycle rows, each bound to a config key, and the rows built from them for particular settings. |
@@ -166,9 +166,10 @@ How to read it:
 | [ui/panel/controls/section.js](codemap/ui-panel.md#mod-controls-section-js) | 18 | 1 | A titled group of rows. |
 | [ui/panel/focus-trap.js](codemap/ui-panel.md#mod-focus-trap-js) | 40 | 4 | Keeps focus inside the options panel while it is open: a focus that lands outside it (the app's own focus traffic) is sent back to the last place it was inside, or to the tab of the open page. |
 | [ui/panel/keyboard.js](codemap/ui-panel.md#mod-keyboard-js) | 297 | 21 | Keyboard navigation inside the options panel: the arrows move focus between the tab buttons and the controls of the open page by where they sit on screen, Enter clicks, Back and Escape close. |
-| [ui/panel/pages.js](codemap/ui-panel.md#mod-pages-js) | 249 | 9 | The five pages of the options panel. |
+| [ui/panel/pages.js](codemap/ui-panel.md#mod-pages-js) | 299 | 12 | The five pages of the options panel. |
 | [ui/panel/panel.js](codemap/ui-panel.md#mod-panel-js) | 296 | 15 | The options panel: the container and its tab menu, showing and hiding it and keeping focus inside it. |
-| [ui/shortcuts/actions.js](codemap/ui-shortcuts.md#mod-actions-js) | 81 | 6 | What each shortcut does. |
+| [ui/shortcuts/actions.js](codemap/ui-shortcuts.md#mod-actions-js) | 83 | 6 | What each shortcut does. |
+| [ui/shortcuts/audio-only.js](codemap/ui-shortcuts.md#mod-audio-only-js) | 19 | 2 | Audio-Only mode: the video picture is hidden (the sound keeps playing) until it is toggled off again, from a shortcut key or the Remote Actions buttons on the Shortcuts page. |
 | [ui/shortcuts/bindings.js](codemap/ui-shortcuts.md#mod-bindings-js) | 67 | 3 | Which remote key runs which shortcut: the configurable bindings, the colour-key lookup and the debounce state shared with the actions. |
 | [ui/shortcuts/helpers.js](codemap/ui-shortcuts.md#mod-helpers-js) | 52 | 5 | Shared by the shortcut actions: the Back press, the robust click on a YouTube button, and whether an engagement panel (comments, description) is up. |
 | [ui/shortcuts/log.js](codemap/ui-shortcuts.md#mod-log-js) | 4 | 0 | The logger of the shortcut modules: their messages carry [Shortcut] (core/log.js). |
@@ -177,7 +178,9 @@ How to read it:
 | [ui/shortcuts/panels.js](codemap/ui-shortcuts.md#mod-panels-js) | 114 | 7 | The watch-page side panels: comments (or live chat), description and the save dialog, each toggled like the remote would: Back when it is open, its button when it is not. |
 | [ui/shortcuts/playback.js](codemap/ui-shortcuts.md#mod-playback-js) | 100 | 5 | Playback: play/pause with the controls bar kept out of the way, and the subtitles toggle through the player API with a UI fallback. |
 | [ui/shortcuts/router.js](codemap/ui-shortcuts.md#mod-router-js) | 83 | 4 | The global keydown router: the remote key, the shortcut bound to it, the page it may run on (any, for a global one), the debounce, the call. |
+| [ui/shortcuts/run.js](codemap/ui-shortcuts.md#mod-run-js) | 28 | 1 | Runs a shortcut action from a button rather than a key: the Remote Actions on the Shortcuts page (panel/pages.js), for remotes without colour or number buttons. |
 | [ui/shortcuts/seek.js](codemap/ui-shortcuts.md#mod-seek-js) | 178 | 7 | Seeking: chapter skips read off the progress bar, and burst seeking that batches rapid presses into one jump. |
+| [ui/shortcuts/sequence.js](codemap/ui-shortcuts.md#mod-sequence-js) | 63 | 3 | Up, Up, Down, Down on the arrow keys opens the settings, for remotes with no colour buttons (the newer Magic Remotes of webOS 25 and 26 TVs) and for TVs where apps get no number keys. |
 | [ui/styles/html-classes.js](codemap/ui-styles.md#mod-html-classes-js) | 72 | 4 | The state of the UI as classes on &lt;html>: the theme, OLED-care mode and the UI tweaks, each driven by a setting. |
 | [ui/toast/index.js](codemap/ui-toast.md#mod-index-js) | 119 | 8 | Toast notifications in the top right corner. |
 | [userScript.js](codemap/app.md#mod-userscript-js) | 92 | 0 | The script webOS runs inside YouTube's TV site (built as webOSUserScripts/userScript.js). |
@@ -266,7 +269,7 @@ Events the app creates and listens to: its own (`ytaf-*`), YouTube's and the bro
 | `focusout` |  | [features/return-dislike/focus-tracking.js › attachListeners](codemap/features-return-dislike.md#fn-focus-tracking-js-attachlisteners), [ui/panel/keyboard.js › createPanelKeyboard](codemap/ui-panel.md#fn-keyboard-js-createpanelkeyboard) |
 | `hashchange` |  | [core/per-video.js › bootstrapPerVideo](codemap/core.md#fn-per-video-js-bootstrappervideo), [dev/perf-mon.js › installVitals](codemap/dev.md#fn-perf-mon-js-installvitals), [features/screensaver-fix/index.js (at load)](codemap/features-screensaver-fix.md#mod-index-js) |
 | `innertube-command` | [ui/shortcuts/page.js › refreshPage](codemap/ui-shortcuts.md#fn-page-js-refreshpage) |  |
-| `keydown` | [core/remote.js (at load)](codemap/core.md#mod-remote-js) | [dev/perf-mon.js › installRemote](codemap/dev.md#fn-perf-mon-js-installremote), [features/dearrow/index.js (at load)](codemap/features-dearrow.md#mod-index-js), [features/return-dislike/focus-tracking.js › attachListeners](codemap/features-return-dislike.md#fn-focus-tracking-js-attachlisteners), [features/thumbnail-quality/index.js (at load)](codemap/features-thumbnail-quality.md#mod-index-js), [ui/panel/keyboard.js › createPanelKeyboard.attach](codemap/ui-panel.md#fn-keyboard-js-createpanelkeyboard-attach), [ui/panel/keyboard.js › swallowUntilReleased](codemap/ui-panel.md#fn-keyboard-js-swallowuntilreleased), [ui/shortcuts/router.js (at load)](codemap/ui-shortcuts.md#mod-router-js) |
+| `keydown` | [core/remote.js (at load)](codemap/core.md#mod-remote-js) | [dev/perf-mon.js › installRemote](codemap/dev.md#fn-perf-mon-js-installremote), [features/dearrow/index.js (at load)](codemap/features-dearrow.md#mod-index-js), [features/return-dislike/focus-tracking.js › attachListeners](codemap/features-return-dislike.md#fn-focus-tracking-js-attachlisteners), [features/thumbnail-quality/index.js (at load)](codemap/features-thumbnail-quality.md#mod-index-js), [ui/panel/keyboard.js › createPanelKeyboard.attach](codemap/ui-panel.md#fn-keyboard-js-createpanelkeyboard-attach), [ui/panel/keyboard.js › swallowUntilReleased](codemap/ui-panel.md#fn-keyboard-js-swallowuntilreleased), [ui/shortcuts/router.js (at load)](codemap/ui-shortcuts.md#mod-router-js), [ui/shortcuts/sequence.js (at load)](codemap/ui-shortcuts.md#mod-sequence-js) |
 | `keyup` |  | [ui/panel/keyboard.js › createPanelKeyboard.attach](codemap/ui-panel.md#fn-keyboard-js-createpanelkeyboard-attach), [ui/panel/keyboard.js › swallowUntilReleased](codemap/ui-panel.md#fn-keyboard-js-swallowuntilreleased) |
 | `loadedmetadata` |  | [features/sponsorblock/chain.js › retryOnMetadata](codemap/features-sponsorblock.md#fn-chain-js-retryonmetadata) |
 | `loadend` |  | [dev/perf-mon.js › installNetworkProbes.XHR.prototype.send](codemap/dev.md#fn-perf-mon-js-installnetworkprobes-xhr-prototype-send) |
@@ -288,6 +291,7 @@ Events the app creates and listens to: its own (`ytaf-*`), YouTube's and the bro
 | `webOSRelaunch` |  | [userScript.js (at load)](codemap/app.md#mod-userscript-js) |
 | `yt-player-state-change` | [features/video-quality/player-state.js › handleStateChange](codemap/features-video-quality.md#fn-player-state-js-handlestatechange) | [features/playback-speed/index.js › install](codemap/features-playback-speed.md#fn-index-js-install), [features/sponsorblock/video-events.js › bindWindowEvents](codemap/features-sponsorblock.md#fn-video-events-js-bindwindowevents), [features/watch/index.js › Watch.setupGlobalListeners](codemap/features-watch.md#fn-index-js-watch-setupgloballisteners) |
 | `ytaf-page-update` | [core/page-state.js › updatePageState](codemap/core.md#fn-page-state-js-updatepagestate) | [core/dom.js (at load)](codemap/core.md#mod-dom-js), [features/auto-login/whos-watching.js › setupActiveBypassListener](codemap/features-auto-login.md#fn-whos-watching-js-setupactivebypasslistener), [features/emoji-font/index.js (at load)](codemap/features-emoji-font.md#mod-index-js), [features/screensaver-fix/index.js (at load)](codemap/features-screensaver-fix.md#mod-index-js), [features/video-quality/index.js › setupListeners](codemap/features-video-quality.md#fn-index-js-setuplisteners), [features/watch/index.js › Watch.setupGlobalListeners](codemap/features-watch.md#fn-index-js-watch-setupgloballisteners) |
+| `ytaf-run-action` | [ui/panel/pages.js › requestAction](codemap/ui-panel.md#fn-pages-js-requestaction) | [ui/shortcuts/run.js (at load)](codemap/ui-shortcuts.md#mod-run-js) |
 
 ## YouTube selectors
 

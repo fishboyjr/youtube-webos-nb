@@ -47,7 +47,7 @@ export function ensureMenuKey(announce) {
   if (key) return { key, rebound: false };
   log.warn('No menu keybind found. Forcing Green button to Open Settings.');
   configWrite('shortcut_key_green', 'config_menu');
-  if (announce) showNotification('Press [GREEN] to open the settings');
+  if (announce) showNotification('Press [GREEN] or Up, Up, Down, Down to open the settings');
   return { key: 'green', rebound: true };
 }
 

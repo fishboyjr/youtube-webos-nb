@@ -1,5 +1,7 @@
 # youtube-webos
 
+> **This fork** adds controls for remotes without color or number buttons, such as newer LG Magic Remotes on webOS 25 and webOS 26. See [Changes in This Fork](#changes-in-this-fork).
+
 An upgraded fork of webosbrew's youtube-webos with extended features and fixes.
 
 ## Added Features
@@ -17,11 +19,11 @@ An upgraded fork of webosbrew's youtube-webos with extended features and fixes.
 -- All segment types added (Hook, Tangents, muted segments)
 -- Color selector for all segments
 -- Segment UI list replicating desktop segment list
--- Jump to highlight segment with blue button on LG remote
+-- Jump to highlight segment from Remote Actions or a button mapping
 -- Per-segment options including auto skip, manual skip, show in progress bar, and disabled
 -- Skip Segments Once option
 
-- Toggle display on/off with red button on LG remote for OLED TVs + persistent keepalive
+- Toggle display on/off for OLED TVs from Remote Actions or a button mapping + persistent keepalive
 - Return YouTube Dislike - added to description tab in video
 - [DeArrow](https://dearrow.ajay.app/): crowdsourced titles and thumbnails instead of clickbait (off by default, its own settings tab)
 - Playback Speed (experimental, webOS 23 and newer): 0.25x to 2x with the pitch kept, from YouTube's own Speed menu or a button mapping
@@ -52,7 +54,7 @@ Review changes made since 0.3.8 [here](https://github.com/NicholasBly/youtube-we
 - [SponsorBlock](https://sponsor.ajay.app/) integration
 - [Autostart](#autostart)
 
-**Note:** Configuration screen can be opened by pressing 🟩 GREEN button on the remote.
+**Note:** Quickly press **Up, Up, Down, Down** on the remote's arrow keys to open the configuration screen. Press **Back** to close it.
 
 ## Pre-requisites
 
@@ -68,8 +70,15 @@ Review changes made since 0.3.8 [here](https://github.com/NicholasBly/youtube-we
 
 ## Configuration
 
-Configuration screen can be opened by pressing 🟩 GREEN button on the remote.
-Black screen / OLED mode can be toggled by pressing 🟥 RED button on the remote.
+Quickly press **Up, Up, Down, Down** on the remote's arrow keys to open the configuration screen. Press **Back** to close it.
+Black screen / OLED mode, Audio-Only mode, the SponsorBlock skips and playback speed are buttons under **Remote Actions** on the **Shortcuts** tab.
+
+## Changes in This Fork
+
+- **Up, Up, Down, Down** opens the configuration screen. The presses must come quickly, and the sequence only works while the screen is closed. It also ends the OLED black screen.
+- **Remote Actions** at the top of the Shortcuts tab: buttons for Audio-Only mode, the OLED black screen, SponsorBlock skip / jump to highlight, back to the last segment, and playback speed (where the TV supports it). Each button closes the configuration screen and runs its action.
+- **Audio-Only mode:** hides the video picture while the sound keeps playing. It can also be mapped to a key on the Shortcuts tab.
+- The startup message names the new key sequence.
 
 ### Autostart
 

@@ -71,6 +71,16 @@
   color: #ffffff;
 }
 
+.ytaf-theme-red .ytaf-action-btn {
+  background: rgba(255, 0, 0, 0.1);
+  border-color: rgba(255, 0, 0, 0.4);
+}
+
+.ytaf-theme-red .ytaf-action-btn:focus {
+  background: rgba(255, 0, 0, 0.3);
+  box-shadow: 0 0 0 0.19vh #ff0000;
+}
+
 .ytaf-theme-red .ytaf-cycle-label {
   color: #e0e0e0;
 }
