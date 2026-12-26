@@ -274,7 +274,9 @@ export function buildUITweaksPage() {
       'Loads the next rows of the home screen and search early, so fast scrolling never reaches empty rows'
     ),
     createConfigCheckbox('removeBlackBorders'),
-    createThemeControl()
+    createThemeControl(),
+    createConfigCheckbox('hideVoiceButton'),
+    helpLine("YouTube's mic opens an LG terms dialog the remote cannot close (webOS 25 and newer)")
   ];
 
   if (getWebOSVersion() <= 4) {

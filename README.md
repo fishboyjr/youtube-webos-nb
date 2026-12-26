@@ -79,6 +79,7 @@ Black screen / OLED mode, Audio-Only mode, the SponsorBlock skips and playback s
 - **Remote Actions** at the top of the Shortcuts tab: buttons for Audio-Only mode, the OLED black screen, SponsorBlock skip / jump to highlight, back to the last segment, and playback speed (where the TV supports it). Each button closes the configuration screen and runs its action.
 - **Audio-Only mode:** hides the video picture while the sound keeps playing. It can also be mapped to a key on the Shortcuts tab.
 - The startup message names the new key sequence.
+- **Voice search mic hidden** (from [DamagedDingo/youtube-webos](https://github.com/DamagedDingo/youtube-webos)): on webOS 25 and newer, YouTube's own mic button opens an LG terms dialog that the remote cannot close. The app no longer turns on YouTube's web speech, and **Hide Voice Search Button** on the UI Tweaks tab (on by default) hides the button.
 
 ### Autostart
 

@@ -21,7 +21,7 @@
   },
   {
    "path": "core/config-options.js",
-   "lines": 284,
+   "lines": 285,
    "header": "Every setting the app knows about, with its default and the label the options panel shows, plus the value tables the cycle controls choose from. An option's `upgrade(stored)` turns a value an older build stored into this build's (core/config.js applies it when the settings load).",
    "imports": [
     {
@@ -310,7 +310,7 @@
   },
   {
    "path": "core/launch.js",
-   "lines": 120,
+   "lines": 121,
    "header": "Launch-URL handling, kept apart from the rest of core/.\n\nindex.js is the tiny bootstrap page that only redirects to youtube.com/tv, so these two functions live here rather than in core/dom.js or remote.js - importing those would drag their module-level side effects onto a page with no YouTube in it.",
    "imports": [
     {
@@ -6714,7 +6714,7 @@
   },
   {
    "path": "ui/panel/pages.js",
-   "lines": 299,
+   "lines": 301,
    "header": "The five pages of the options panel. Each builder returns its page element; the panel appends it and decides when it is built (Main up front, the rest one per frame once the panel is on screen).",
    "imports": [
     {
@@ -7680,7 +7680,7 @@
   },
   {
    "path": "ui/styles/html-classes.js",
-   "lines": 72,
+   "lines": 73,
    "header": "The state of the UI as classes on <html>: the theme, OLED-care mode and the UI tweaks, each driven by a setting. The stylesheets (global.css, the panel, the toasts, the clock's watch.css, theme-red.css, theme-oled.css) select on these classes, so a change of setting is one class toggle and no element is touched.\n\nOn documentElement rather than body: YouTube's leanback app rewrites body.className on tab navigation and panel dialogs and would wipe a body class.",
    "imports": [
     {
@@ -7722,6 +7722,7 @@
       "fixSearchFont",
       "removeBlackBorders",
       "uiTheme",
+      "hideVoiceButton",
       "enableOledCareMode",
       "videoShelfOpacity"
      ]
@@ -9049,10 +9050,10 @@
    "params": "",
    "exported": false,
    "lines": [
-    50,
-    56
+    55,
+    59
    ],
-   "description": "The YouTube TV start URL, with the flags the app always sets (full animation, web speech, voice).",
+   "description": "The YouTube TV start URL, with the flag the app always sets (full animation).\n\nVoice and web speech are left off on purpose: YouTube's mic asks webOS for speech recognition, which means LG's terms dialog on every press, and that dialog cannot be cancelled from the remote (ui/styles/global.css also hides the button).",
    "calledBy": [
     "core/launch.js#handleLaunch"
    ]
@@ -9064,8 +9065,8 @@
    "params": "a, b",
    "exported": false,
    "lines": [
-    59,
-    64
+    62,
+    67
    ],
    "description": "Appends every parameter of `b` to `a`, keeping repeated keys, and returns `a`.",
    "calledBy": [
@@ -9079,8 +9080,8 @@
    "params": "candidate, expectedOrigin",
    "exported": false,
    "lines": [
-    67,
-    75
+    70,
+    78
    ],
    "description": "`candidate` as a URL when it parses and has `expectedOrigin`, else null.",
    "calledBy": [
@@ -9094,8 +9095,8 @@
    "params": "params",
    "exported": true,
    "lines": [
-    81,
-    120
+    84,
+    121
    ],
    "description": "Opens YouTube for a launch or relaunch: a deep link (video, search, voice intent from the remote or the system) becomes the URL the leanback app starts on.",
    "calls": [
@@ -23872,7 +23873,7 @@
    "exported": true,
    "lines": [
     257,
-    299
+    301
    ],
    "description": "The UI Tweaks page: shelf opacity, previews, titles, rows ahead, Liquid Glass, the theme, the emoji fix on webOS 3/4, and playback speed where the TV can (webOS 23 and newer).",
    "calls": [
@@ -23893,6 +23894,7 @@
      "fixSearchFont",
      "enableRowsAhead",
      "removeBlackBorders",
+     "hideVoiceButton",
      "enableLegacyEmojiFix",
      "enablePlaybackSpeed"
     ]
@@ -25103,8 +25105,8 @@
    "params": "keys",
    "exported": false,
    "lines": [
-    31,
-    35
+    32,
+    36
    ],
    "description": "The current values of `keys`, as an object.",
    "calls": [
@@ -25121,8 +25123,8 @@
    "params": "",
    "exported": false,
    "lines": [
-    43,
-    53
+    44,
+    54
    ],
    "description": "The shelf backdrop's opacity, written as a rule of its own rather than a custom property: Chromium 38 (webOS 3) has no var(). Written only while OLED-care mode is on: the rule selects on html.ytaf-oled, so without the mode it would be a stylesheet for nothing.",
    "calls": [
@@ -25145,8 +25147,8 @@
    "params": "",
    "exported": true,
    "lines": [
-    59,
-    72
+    60,
+    73
    ],
    "description": "Sets every class of HTML_CLASSES on <html> from its settings and keeps it in step, and writes the OLED shelf opacity rule.",
    "calls": [
@@ -25172,8 +25174,8 @@
    "params": "",
    "exported": false,
    "lines": [
-    63,
-    63
+    64,
+    64
    ],
    "description": "Sets or removes one class from the current values of its settings.",
    "calls": [
@@ -28467,6 +28469,14 @@
    ],
    "read": [
     "ui/toast/index.js#showNotification"
+   ]
+  },
+  "hideVoiceButton": {
+   "label": "Hide Voice Search Button",
+   "default": true,
+   "other": [
+    "ui/panel/pages.js#buildUITweaksPage",
+    "ui/styles/html-classes.js#(top level)"
    ]
   },
   "shortcut_key_*": {
