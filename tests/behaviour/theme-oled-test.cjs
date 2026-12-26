@@ -213,6 +213,25 @@ function boot(cfg, more) {
     );
   }
 
+  // ---- Hide Voice Search Button: YouTube's mic, which raises LG's terms dialog -------
+  {
+    const { html, pump, win } = boot({});
+    const d = win.document;
+    t('on by default: its class is on the document', html().contains('ytaf-hide-voice'));
+    const mic = d.createElement('ytlr-search-voice-mic-button');
+    d.body.appendChild(mic);
+    await wait(50);
+    t('the mic button is hidden', win.getComputedStyle(mic).display === 'none');
+    await showPanel(win, pump);
+    const box = panelCheckbox(win, 'Hide Voice Search Button');
+    t('setup: its checkbox is on the panel and checked', !!box && box.checked);
+    box.click();
+    t(
+      'unchecked: the class leaves and the mic button is back',
+      !html().contains('ytaf-hide-voice') && win.getComputedStyle(mic).display !== 'none'
+    );
+  }
+
   // ---- Fix Search Results Font: the search page's titles in the TV's font -------------
   {
     const { html, pump, win } = boot({});

@@ -244,7 +244,8 @@ export const configOptions = new Map([
   ['hideGuestSignInPrompts', { default: false, desc: 'Guest Mode: Hide Sign-in Buttons' }],
   ['forceHighResVideo', { default: false, desc: 'Force Max Quality' }],
   ['forceVideoCodec', { default: 'auto', desc: 'Force Video Codec' }],
-  ['disableNotifications', { default: false, desc: 'Disable Notifications' }]
+  ['disableNotifications', { default: false, desc: 'Disable Notifications' }],
+  ['hideVoiceButton', { default: true, desc: 'Hide Voice Search Button' }]
 ]);
 
 /** The configurable shortcut keys: the digits and the red, green and blue keys (ui/shortcuts/bindings.js). */

@@ -25,7 +25,7 @@ Visits every object under `root` (itself included) breadth first, down to `maxDe
 
 > Every setting the app knows about, with its default and the label the options panel shows, plus the value tables the cycle controls choose from. An option's `upgrade(stored)` turns a value an older build stored into this build's (core/config.js applies it when the settings load).
 
-284 lines · imports [core/text.js](#mod-text-js) · imported by [core/config.js](#mod-config-js), [ui/panel/pages.js](ui-panel.md#mod-pages-js), [ui/shortcuts/bindings.js](ui-shortcuts.md#mod-bindings-js)
+285 lines · imports [core/text.js](#mod-text-js) · imported by [core/config.js](#mod-config-js), [ui/panel/pages.js](ui-panel.md#mod-pages-js), [ui/shortcuts/bindings.js](ui-shortcuts.md#mod-bindings-js)
 
 **At load:**
 
@@ -359,7 +359,7 @@ The item lists a section can hold, in the shapes the TV app uses: a shelf (a hor
 >
 > index.js is the tiny bootstrap page that only redirects to youtube.com/tv, so these two functions live here rather than in core/dom.js or remote.js - importing those would drag their module-level side effects onto a page with no YouTube in it.
 
-120 lines · imports [polyfills/polyfills.js](polyfills.md#mod-polyfills-js), [core/log.js](#mod-log-js) · imported by [index.js](app.md#mod-index-js), [userScript.js](app.md#mod-userscript-js)
+121 lines · imports [polyfills/polyfills.js](polyfills.md#mod-polyfills-js), [core/log.js](#mod-log-js) · imported by [index.js](app.md#mod-index-js), [userScript.js](app.md#mod-userscript-js)
 
 **At load:**
 
@@ -380,28 +380,30 @@ Whether launch parameters ask for something to open: a deep link, a cast (DIAL),
 - **Called by:** [userScript.js (at load)](app.md#mod-userscript-js)
 
 <a id="fn-launch-js-getyturl"></a>
-**`getYTURL()`** · function · L50–56
+**`getYTURL()`** · function · L55–59
 
-The YouTube TV start URL, with the flags the app always sets (full animation, web speech, voice).
+The YouTube TV start URL, with the flag the app always sets (full animation).
+
+Voice and web speech are left off on purpose: YouTube's mic asks webOS for speech recognition, which means LG's terms dialog on every press, and that dialog cannot be cancelled from the remote (ui/styles/global.css also hides the button).
 
 - **Called by:** [handleLaunch](#fn-launch-js-handlelaunch)
 
 <a id="fn-launch-js-concatsearchparams"></a>
-**`concatSearchParams(a, b)`** · function · L59–64
+**`concatSearchParams(a, b)`** · function · L62–67
 
 Appends every parameter of `b` to `a`, keeping repeated keys, and returns `a`.
 
 - **Called by:** [handleLaunch](#fn-launch-js-handlelaunch)
 
 <a id="fn-launch-js-sameoriginurl"></a>
-**`sameOriginURL(candidate, expectedOrigin)`** · function · L67–75
+**`sameOriginURL(candidate, expectedOrigin)`** · function · L70–78
 
 `candidate` as a URL when it parses and has `expectedOrigin`, else null.
 
 - **Called by:** [handleLaunch](#fn-launch-js-handlelaunch)
 
 <a id="fn-launch-js-handlelaunch"></a>
-**`handleLaunch(params)`** · function, exported · L81–120
+**`handleLaunch(params)`** · function, exported · L84–121
 
 Opens YouTube for a launch or relaunch: a deep link (video, search, voice intent from the remote or the system) becomes the URL the leanback app starts on.
 
